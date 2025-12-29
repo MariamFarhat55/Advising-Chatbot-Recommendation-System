@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NU Advisor Platform</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    a { text-decoration: none; }
+
+    .header {
+      background: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 60px;
+      border-bottom: 1px solid #ccc;
+    }
+
+    .header img {
+      height: 50px;
+    }
+
+    .header a {
+      margin-left: 30px;
+      color: #047189;
+      font-weight: bold;
+      border-bottom: 2px solid transparent;
+    }
+
+    .header a:hover {
+      border-bottom: 2px solid #047189;
+    }
+
+    .gradient {
+      background: url('NU.png') no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .login-box {
+      background: white;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .login-box input,
+    .login-box button,
+    .login-box select {
+      display: block;
+      width: 100%;
+      margin-bottom: 20px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .login-box button {
+      background-color: #047189;
+      color: white;
+      cursor: pointer;
+    }
+
+    .carousel-container {
+      position: relative;
+      width: 100%;
+      height: 500px;
+      overflow: hidden;
+    }
+
+    .carousel-slide {
+      display: none;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+    }
+
+    .prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      padding: 16px;
+      color: white;
+      font-size: 24px;
+      background-color: rgba(0,0,0,0.5);
+      z-index: 2;
+    }
+
+    .prev { left: 0; border-radius: 0 3px 3px 0; }
+    .next { right: 0; border-radius: 3px 0 0 3px; }
+
+.main-container {
+  width: 100%;
+}
+
+
+
+    .left-gradient, .right-gradient {
+      flex: 0.1;
+      background: linear-gradient(to bottom, #047189, #047189);
+    }
+
+ .content {
+      flex: 2.8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 20px;
+    }
+
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      width: 90%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      background-color: #e0f7ff;
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 180, 219, 0.4);
+    }
+
+    .card-img {
+      width: 250px;
+      border-radius: 10px;
+    }
+
+    .card-text {
+      flex: 1;
+      margin: 0 30px;
+    }
+
+    .card-text h3 {
+      margin-bottom: 10px;
+      font-size: 26px;
+    }
+
+    .card-text p {
+      color: #555;
+    }
+
+.chat-box {
+  width: 75%;
+  height: 80vh;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background-color: #f9f9f9;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+
+    .chat-messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .message {
+      padding: 10px 15px;
+      border-radius: 20px;
+      max-width: 70%;
+      font-size: 15px;
+    }
+
+    .user {
+      align-self: flex-end;
+      background-color: #047189;
+      color: white;
+    }
+
+    .bot {
+      align-self: flex-start;
+      background-color: #e0f7ff;
+      color: #333;
+    }
+
+    .chat-input {
+      display: flex;
+      align-items: center;
+      border-top: 1px solid #ccc;
+      padding: 10px;
+      gap: 10px;
+    }
+
+    .chat-input input[type="text"] {
+      flex: 1;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    .chat-input button {
+      padding: 10px 15px;
+      border: none;
+      background-color: #047189;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    #attach-btn {
+      background: none;
+      color: #047189;
+      font-size: 20px;
+      padding: 0 10px;
+      border-radius: 5px;
+    }
+
+    #attach-btn:hover {
+      background-color: #e0f7ff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #f5f5f5;
+      font-size: 14px;
+      color: #2980d0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Login Page -->
+<div class="gradient" id="login-page">
+  <div class="login-box">
+    <p style="text-align: center; color: #047189; font-weight: bold;">
+      Access your academic journey with our NU Advising Chatbot and Smart Course Recommendations
+    </p>
+    <input type="text" id="username" placeholder="Username" />
+    <input type="password" id="password" placeholder="Password" />
+    <label for="major" style="display:block; margin-bottom: 8px; font-weight: bold; color: #047189;">Major</label>
+    <select id="major" name="major">
+      <option value="" disabled selected>Select your major</option>
+      <option value="big-data">Big Data Track</option>
+      <option value="media">Media Track</option>
+      <option value="general">General Track</option>
+    </select>
+    <button onclick="login()">Sign In</button>
+  </div>
+</div>
+
+<!-- Home Page -->
+<div id="home-page" style="display:none; flex-direction: column;">
+  <div class="header">
+    <a href="https://moodle.nu.edu.eg/" target="_blank">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Nile_University_Logo.png/250px-Nile_University_Logo.png" />
+    </a>
+    <div>
+      <a href="https://register.nu.edu.eg/" target="_blank">Self Services</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </div>
+  </div>
+
+  <div class="carousel-container">
+    <div class="carousel-slide fade">
+      <img src="https://i.postimg.cc/XNd1pPDm/welcome-to-Nu-Advising-chatbot.png" />
+    </div>
+    <div class="carousel-slide fade">
+      <img src="https://i.postimg.cc/zXpjhYwt/welcome-to-Nu-Advising-chatbot-1.png" />
+    </div>
+    <div class="carousel-slide fade">
+      <img src="https://i.postimg.cc/50w5NhNm/welcome-to-Nu-Advising-chatbot-2.png" />
+    </div>
+    <a class="prev" onclick="changeSlide(-1)">&#10094;</a>
+    <a class="next" onclick="changeSlide(1)">&#10095;</a>
+  </div>
+
+  <div class="main-container">
+    <div class="left-gradient"></div>
+    <div class="content">
+      <div class="card" style="flex-direction: row-reverse;" onclick="showPage('chatbot-page')">
+        <div class="card-text">
+          <h3>Chatbot Section</h3>
+          <p>Ask academic questions, get course help from NU Advisor Chatbot.</p>
+        </div>
+        <img src="https://www.xenioo.com/wp-content/uploads/2021/08/healthcare-chatbot.png" class="card-img" />
+      </div>
+      <div class="card" style="flex-direction: row;" onclick="showPage('recommendation-page')">
+        <div class="card-text">
+          <h3>Recommendation System</h3>
+          <p>Find the best courses tailored for you based on interests and performance.</p>
+        </div>
+        <img src="https://500apps.com/images/blog/chat-is-future-digital-interactions.png" class="card-img" />
+      </div>
+    </div>
+    <div class="right-gradient"></div>
+  </div>
+
+  <footer>
+    © Nile University - All rights reserved
+  </footer>
+</div>
+
+<!-- Chatbot Page -->
+<div id="chatbot-page" style="display:none; flex-direction: column;">
+  <div class="header">
+    <a href="#" onclick="goHome()">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Nile_University_Logo.png/250px-Nile_University_Logo.png" />
+    </a>
+    <div>
+      <a href="https://register.nu.edu.eg/" target="_blank">Self Services</a>
+      <a href="https://moodle.nu.edu.eg/my/courses.php" target="_blank">Power Campus</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </div>
+  </div>
+
+  <div class="gradient">
+    <div class="main-container">
+      <div class="left-gradient"></div>
+      <div class="content">
+        <button onclick="goHome()" style="margin-bottom: 20px; background-color:#047189; color:white; padding: 10px 20px; border: none; border-radius: 5px;">← Back to Home</button>
+        <div class="chat-box">
+          <div class="chat-messages" id="chat-messages"></div>
+          <div class="chat-input">
+            <input type="text" id="user-input" placeholder="Type your message..." />
+            <button onclick="sendMessage('user-input', 'chat-messages')">Send</button>
+          </div>
+        </div>
+      </div>
+      <div class="right-gradient"></div>
+    </div>
+  </div>
+
+  <footer>
+    © Nile University - All rights reserved
+  </footer>
+</div>
+
+<!-- Recommendation Page -->
+<div id="recommendation-page" style="display:none; flex-direction: column;">
+  <div class="header">
+    <a href="#" onclick="goHome()">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Nile_University_Logo.png/250px-Nile_University_Logo.png" />
+    </a>
+    <div>
+      <a href="https://register.nu.edu.eg/" target="_blank">Self Services</a>
+      <a href="https://moodle.nu.edu.eg/" target="_blank">Power Campus</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </div>
+  </div>
+
+  <div class="gradient">
+    <div class="main-container">
+      <div class="left-gradient"></div>
+      <div class="content">
+        <button onclick="goHome()" style="margin-bottom: 20px; background-color:#047189; color:white; padding: 10px 20px; border: none; border-radius: 5px;">← Back to Home</button>
+        <div class="chat-box">
+          <div class="chat-messages" id="rec-messages"></div>
+          <div class="chat-input">
+            <input type="text" id="rec-input" placeholder="Type your message..." />
+            <input type="file" id="file-upload" accept=".pdf" style="display:none" onchange="uploadFile('rec-messages')" />
+            <button type="button" id="attach-btn" title="Attach file" onclick="document.getElementById('file-upload').click()">📎</button>
+            <button onclick="sendMessage('rec-input', 'rec-messages')">Send</button>
+          </div>
+        </div>
+      </div>
+      <div class="right-gradient"></div>
+    </div>
+  </div>
+
+  <footer>
+    © Nile University - All rights reserved
+  </footer>
+</div>
+
+<script>
+  function login() {
+    document.getElementById('login-page').style.display = 'none';
+    document.getElementById('home-page').style.display = 'flex';
+    showSlides();
+  }
+
+  function logout() {
+    location.reload();
+  }
+
+  function goHome() {
+    document.getElementById('chatbot-page').style.display = 'none';
+    document.getElementById('recommendation-page').style.display = 'none';
+    document.getElementById('home-page').style.display = 'flex';
+  }
+
+  function showPage(id) {
+    document.getElementById('home-page').style.display = 'none';
+    document.getElementById(id).style.display = 'flex';
+  }
+
+  let slideIndex = 0;
+  function showSlides() {
+    const slides = document.getElementsByClassName("carousel-slide");
+    for (let i = 0; i < slides.length; i++) slides[i].style.display = "none";
+    slideIndex++;
+    if (slideIndex > slides.length) slideIndex = 1;
+    slides[slideIndex - 1].style.display = "block";
+    setTimeout(showSlides, 4000);
+  }
+
+  function changeSlide(n) {
+    slideIndex += n - 1;
+    showSlides();
+  }
+
+  function sendMessage(inputId = "user-input", messagesId = "chat-messages") {
+    const input = document.getElementById(inputId);
+    const message = input.value.trim();
+    if (message === "") return;
+    appendMessage(message, "user", messagesId);
+    input.value = "";
+    setTimeout(() => {
+      appendMessage("This is a placeholder response.", "bot", messagesId);
+    }, 600);
+  }
+
+  function appendMessage(text, sender, containerId = "chat-messages") {
+    const div = document.createElement("div");
+    div.classList.add("message", sender);
+    div.textContent = text;
+    document.getElementById(containerId).appendChild(div);
+    document.getElementById(containerId).scrollTop = document.getElementById(containerId).scrollHeight;
+  }
+
+  function uploadFile(containerId = "chat-messages") {
+    const input = event.target;
+    const file = input.files[0];
+    if (file && file.type === "application/pdf") {
+      appendMessage(`📎 ${file.name} uploaded.`, "user", containerId);
+    }
+  }
+</script>
+
+</body>
+</html>
