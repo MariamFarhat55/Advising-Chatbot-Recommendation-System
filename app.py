@@ -17,7 +17,7 @@ os.makedirs(OUTPUT_FOLDER, exist_ok=True)
 
 @app.route('/')
 def index():
-    return render_template('chat.html')  # You need a templates/chat.html file
+    return render_template('index.html')  # You need a templates/chat.html file
 
 @app.route('/recommend', methods=['POST'])
 def get_recommendations():
